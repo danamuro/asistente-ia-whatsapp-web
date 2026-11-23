@@ -230,7 +230,6 @@ body {
 .mode-card:hover {
     border-color: #00a884;
     background: #fbfdfc;
-    transform: translateY(-1px);
 }
 
 .mode-card.active {
@@ -571,8 +570,7 @@ body {
 
 .btn-primary-large:hover {
     background: #008f6f;
-    box-shadow: 0 6px 18px rgba(0, 168, 132, 0.35);
-    transform: translateY(-1px);
+    box-shadow: 0 4px 14px rgba(0, 168, 132, 0.3);
 }
 
 .welcome-secondary-links {
@@ -1258,8 +1256,18 @@ textarea:focus {
 }
 
 /* Popup */
-body.popup { width: 320px; min-width: 320px; padding: 16px; min-height: 0; }
-.popup-header { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+body.popup {
+    width: 330px;
+    min-width: 330px;
+    max-width: 330px;
+    padding: 16px;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: stretch;
+}
+.popup-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
 .popup-title { display: flex; flex-direction: column; line-height: 1.2; }
 .popup-title strong { font-size: 15px; font-weight: 800; }
 .popup-title small { font-size: 12px; color: #64748b; }
@@ -1341,7 +1349,7 @@ label { font-size: 13px; font-weight: 700; color: #1e293b; }
     display: flex; align-items: center; justify-content: center; gap: 8px;
     box-shadow: 0 4px 14px rgba(0, 168, 132, 0.3); transition: all 0.2s ease;
 }
-.btn-primary-large:hover, .btn-save:hover { background: #008f6f; transform: translateY(-1px); }
+.btn-primary-large:hover, .btn-save:hover { background: #008f6f; }
 .btn-secondary, .btn-test, .btn-small, .btn-check-update {
     background: #f1f5f9; border: 1.5px solid #cbd5e1; border-radius: 8px; color: #334155;
     font-weight: 700; font-size: 13px; font-family: inherit; cursor: pointer;

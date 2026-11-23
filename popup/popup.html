@@ -3,38 +3,79 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="../options/styles.css">
+    <link rel="stylesheet" href="popup.css">
     <title>Asistente IA para WhatsApp™ Web</title>
 </head>
 <body class="popup">
     <header class="popup-header">
-        <img src="../icons/icon_32.png" alt="" width="28" height="28" class="logo-img">
-        <div class="popup-title">
-            <strong>Asistente IA</strong>
-            <small>para WhatsApp™ Web</small>
+        <div class="popup-brand">
+            <img src="../icons/icon_32.png" alt="" width="28" height="28" class="logo-img">
+            <div class="popup-title">
+                <strong>Asistente IA</strong>
+                <small>para WhatsApp™ Web</small>
+            </div>
+        </div>
+        <div class="popup-status" title="Extensión lista">
+            <span class="status-dot"></span>
+            <span>Activo</span>
         </div>
     </header>
 
-    <div id="popup-key-warning" class="features-warning" style="display:none">
-        <svg class="ph-icon" width="16" height="16" aria-hidden="true"><use href="../icons/phosphor-sprite.svg#ph-warning-circle"/></svg>
-        <span>Falta tu API Key. Configúrala en ajustes.</span>
+    <div id="popup-key-warning" class="popup-warning" style="display:none" title="Haz clic para configurar tu clave API">
+        <svg class="ph-icon" width="18" height="18" aria-hidden="true"><use href="../icons/phosphor-sprite.svg#ph-warning-circle"/></svg>
+        <div class="warning-text">
+            <strong>Falta tu API Key</strong>
+            <p>Configura Groq o Gemini en Ajustes</p>
+        </div>
     </div>
 
     <div class="feature-toggle-list">
-        <label class="feature-toggle-card" for="popup-audio">
-            <svg class="ph-icon ph-accent" width="20" height="20" aria-hidden="true"><use href="../icons/phosphor-sprite.svg#ph-microphone"/></svg>
-            <div class="feature-info"><span class="feature-title">Transcripción de audios</span></div>
-            <span class="switch"><input type="checkbox" id="popup-audio"><span class="slider"></span></span>
+        <label class="feature-toggle-card" for="popup-audio" id="card-audio">
+            <div class="feature-card-left">
+                <div class="feature-icon-badge">
+                    <svg class="ph-icon" width="18" height="18" aria-hidden="true"><use href="../icons/phosphor-sprite.svg#ph-microphone"/></svg>
+                </div>
+                <div class="feature-info">
+                    <span class="feature-title">Transcripción de audios</span>
+                    <span class="feature-desc">Convierte notas de voz a texto</span>
+                </div>
+            </div>
+            <span class="switch">
+                <input type="checkbox" id="popup-audio">
+                <span class="slider"></span>
+            </span>
         </label>
-        <label class="feature-toggle-card" for="popup-text">
-            <svg class="ph-icon ph-accent" width="20" height="20" aria-hidden="true"><use href="../icons/phosphor-sprite.svg#ph-sparkle"/></svg>
-            <div class="feature-info"><span class="feature-title">Asistente de texto</span></div>
-            <span class="switch"><input type="checkbox" id="popup-text"><span class="slider"></span></span>
+
+        <label class="feature-toggle-card" for="popup-text" id="card-text">
+            <div class="feature-card-left">
+                <div class="feature-icon-badge">
+                    <svg class="ph-icon" width="18" height="18" aria-hidden="true"><use href="../icons/phosphor-sprite.svg#ph-sparkle"/></svg>
+                </div>
+                <div class="feature-info">
+                    <span class="feature-title">Asistente de texto</span>
+                    <span class="feature-desc">Sugerencias y redacción con IA</span>
+                </div>
+            </div>
+            <span class="switch">
+                <input type="checkbox" id="popup-text">
+                <span class="slider"></span>
+            </span>
         </label>
-        <label class="feature-toggle-card" for="popup-auto">
-            <svg class="ph-icon ph-accent" width="20" height="20" aria-hidden="true"><use href="../icons/phosphor-sprite.svg#ph-lightning"/></svg>
-            <div class="feature-info"><span class="feature-title">Respuesta automática</span></div>
-            <span class="switch"><input type="checkbox" id="popup-auto"><span class="slider"></span></span>
+
+        <label class="feature-toggle-card" for="popup-auto" id="card-auto">
+            <div class="feature-card-left">
+                <div class="feature-icon-badge">
+                    <svg class="ph-icon" width="18" height="18" aria-hidden="true"><use href="../icons/phosphor-sprite.svg#ph-lightning"/></svg>
+                </div>
+                <div class="feature-info">
+                    <span class="feature-title">Respuesta automática</span>
+                    <span class="feature-desc">Envío según contexto del chat</span>
+                </div>
+            </div>
+            <span class="switch">
+                <input type="checkbox" id="popup-auto">
+                <span class="slider"></span>
+            </span>
         </label>
     </div>
 
@@ -43,6 +84,15 @@
         <span>Ajustes</span>
         <svg class="ph-icon" width="16" height="16" aria-hidden="true"><use href="../icons/phosphor-sprite.svg#ph-arrow-square-out"/></svg>
     </button>
+
+    <footer class="popup-footer">
+        <a href="https://web.whatsapp.com" id="popup-open-wa" class="footer-link" target="_blank" rel="noopener noreferrer">
+            <svg class="ph-icon" width="14" height="14" aria-hidden="true"><use href="../icons/phosphor-sprite.svg#ph-chat-text"/></svg>
+            <span>Abrir WhatsApp Web</span>
+        </a>
+        <span class="footer-version">v1.3.2</span>
+    </footer>
+
     <script src="popup.js"></script>
 </body>
 </html>

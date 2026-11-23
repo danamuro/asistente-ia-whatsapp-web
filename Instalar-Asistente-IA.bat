@@ -43,6 +43,7 @@ if exist "%SRC_DIR%\content.css" copy /Y "%SRC_DIR%\content.css" "%DEST_DIR%\" >
 if exist "%SRC_DIR%\fonts" xcopy "%SRC_DIR%\fonts" "%DEST_DIR%\fonts" /E /I /Y /Q >nul
 if exist "%SRC_DIR%\icons" xcopy "%SRC_DIR%\icons" "%DEST_DIR%\icons" /E /I /Y /Q >nul
 if exist "%SRC_DIR%\options" xcopy "%SRC_DIR%\options" "%DEST_DIR%\options" /E /I /Y /Q >nul
+if exist "%SRC_DIR%\popup" xcopy "%SRC_DIR%\popup" "%DEST_DIR%\popup" /E /I /Y /Q >nul
 
 echo [2/3] Copiando la ruta de la carpeta al portapapeles...
 echo|set /p="%DEST_DIR%"|clip
