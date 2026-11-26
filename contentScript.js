@@ -4,6 +4,16 @@ let sendHistory = 'manual';
 let historyCount = 10;
 let enableTextAI = true;
 let enableAudioTranscription = true;
+let enableInsertFirstName = true;
+const DEFAULT_FIRST_NAME_SHORTCUT = {
+    altKey: true,
+    ctrlKey: false,
+    shiftKey: false,
+    metaKey: false,
+    key: 'n',
+    code: 'KeyN'
+};
+let insertFirstNameShortcut = { ...DEFAULT_FIRST_NAME_SHORTCUT };
 let globalMainNode = null;
 let newFooterParagraph = null;
 let globalSuggestionIconCol = null;
@@ -102,12 +112,18 @@ function readData() {
             sendHistory: 'manual',
             historyCount: 10,
             enableTextAI: true,
-            enableAudioTranscription: true
+            enableAudioTranscription: true,
+            enableInsertFirstName: true,
+            insertFirstNameShortcut: DEFAULT_FIRST_NAME_SHORTCUT
         }, (result) => {
             sendHistory = result.sendHistory || 'manual';
             historyCount = Number(result.historyCount) || 10;
             enableTextAI = result.enableTextAI !== false;
             enableAudioTranscription = result.enableAudioTranscription !== false;
+            enableInsertFirstName = result.enableInsertFirstName !== false;
+            if (result.insertFirstNameShortcut && result.insertFirstNameShortcut.key) {
+                insertFirstNameShortcut = { ...DEFAULT_FIRST_NAME_SHORTCUT, ...result.insertFirstNameShortcut };
+            }
             applyFeatureToggles();
         });
     } catch (e) {
@@ -133,10 +149,64 @@ chrome.storage.local.onChanged.addListener((changes) => {
         enableAudioTranscription = changes.enableAudioTranscription.newValue !== false;
         togglesChanged = true;
     }
+    if (changes.enableInsertFirstName) {
+        enableInsertFirstName = changes.enableInsertFirstName.newValue !== false;
+    }
+    if (changes.insertFirstNameShortcut && changes.insertFirstNameShortcut.newValue) {
+        insertFirstNameShortcut = { ...DEFAULT_FIRST_NAME_SHORTCUT, ...changes.insertFirstNameShortcut.newValue };
+    }
     if (togglesChanged) {
         applyFeatureToggles();
     }
 });
+
+function matchesFirstNameShortcut(e, shortcut) {
+    if (!shortcut || !shortcut.key) return false;
+    if (Boolean(e.altKey) !== Boolean(shortcut.altKey)) return false;
+    if (Boolean(e.ctrlKey) !== Boolean(shortcut.ctrlKey)) return false;
+    if (Boolean(e.shiftKey) !== Boolean(shortcut.shiftKey)) return false;
+    if (Boolean(e.metaKey) !== Boolean(shortcut.metaKey)) return false;
+
+    if (shortcut.code && e.code) {
+        return e.code === shortcut.code;
+    }
+    return (e.key || '').toLowerCase() === (shortcut.key || '').toLowerCase();
+}
+
+function getActiveContactFirstName() {
+    const root = document.getElementById('main') || globalMainNode || document;
+    const titleEl =
+        root.querySelector('span[data-testid="conversation-info-header-chat-title"]') ||
+        root.querySelector('[data-testid="conversation-info-header"] span[dir="auto"]') ||
+        root.querySelector('[data-testid="conversation-info-header"]') ||
+        root.querySelector('header span[dir="auto"]') ||
+        root.querySelector('header [title]');
+
+    if (!titleEl) return '';
+
+    const rawText = (titleEl.innerText || titleEl.getAttribute('title') || titleEl.textContent || '').trim();
+    if (!rawText) return '';
+
+    return rawText.split(/\s+/)[0] || '';
+}
+
+document.addEventListener('keydown', (e) => {
+    if (!enableInsertFirstName) return;
+    if (!matchesFirstNameShortcut(e, insertFirstNameShortcut)) return;
+
+    const firstName = getActiveContactFirstName();
+    if (!firstName) return;
+
+    const root = document.getElementById('main') || globalMainNode || document;
+    const inputField = getWhatsAppComposerElement(root) || document.querySelector('div[contenteditable="true"]');
+    if (!inputField) return;
+
+    e.preventDefault();
+    e.stopPropagation();
+
+    inputField.focus();
+    document.execCommand('insertText', false, firstName);
+}, true);
 
 async function copyToSendField(text, replaceExisting = true) {
     if (!text) return;

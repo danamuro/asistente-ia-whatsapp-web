@@ -70,16 +70,28 @@ const testApiBtn = document.getElementById('test-api-btn');
 const testStatusBox = document.getElementById('test-status');
 const toggleAudioTranscription = document.getElementById('toggle-audio-transcription');
 const toggleTextAI = document.getElementById('toggle-text-ai');
+const toggleInsertFirstName = document.getElementById('toggle-insert-first-name');
+const optionsShortcutRow = document.getElementById('options-shortcut-row');
+const optionsShortcutBtn = document.getElementById('options-shortcut-btn');
+const optionsShortcutReset = document.getElementById('options-shortcut-reset');
+const optionsShortcutHint = document.getElementById('options-shortcut-hint');
 const featuresOffWarning = document.getElementById('features-off-warning');
 const fieldsetTriggerMode = document.getElementById('fieldset-trigger-mode');
 const fieldsetTone = document.getElementById('fieldset-tone');
 
+let currentFirstNameShortcut = { ...window.ShortcutPicker.DEFAULT_SHORTCUT };
+let optionsShortcutController = null;
+
 function syncFeatureTogglesUI(persistImmediately = false) {
     const audioOn = toggleAudioTranscription ? toggleAudioTranscription.checked : true;
     const textOn = toggleTextAI ? toggleTextAI.checked : true;
+    const firstNameOn = toggleInsertFirstName ? toggleInsertFirstName.checked : true;
 
     if (featuresOffWarning) {
-        featuresOffWarning.style.display = !audioOn && !textOn ? 'block' : 'none';
+        featuresOffWarning.style.display = !audioOn && !textOn && !firstNameOn ? 'block' : 'none';
+    }
+    if (optionsShortcutRow) {
+        optionsShortcutRow.classList.toggle('disabled', !firstNameOn);
     }
     if (fieldsetTriggerMode) {
         fieldsetTriggerMode.classList.toggle('fieldset-dimmed', !textOn);
@@ -91,7 +103,8 @@ function syncFeatureTogglesUI(persistImmediately = false) {
     if (persistImmediately) {
         chrome.storage.local.set({
             enableAudioTranscription: audioOn,
-            enableTextAI: textOn
+            enableTextAI: textOn,
+            enableInsertFirstName: firstNameOn
         });
     }
 }
@@ -101,6 +114,9 @@ if (toggleAudioTranscription) {
 }
 if (toggleTextAI) {
     toggleTextAI.addEventListener('change', () => syncFeatureTogglesUI(true));
+}
+if (toggleInsertFirstName) {
+    toggleInsertFirstName.addEventListener('change', () => syncFeatureTogglesUI(true));
 }
 
 // Inicializar icono Phosphor Bold en el botón de mostrar/ocultar contraseña
@@ -272,6 +288,7 @@ function saveOptions(e) {
     const toneOfVoice = document.getElementById('tone-of-voice').value.trim();
     const enableAudioTranscription = toggleAudioTranscription ? toggleAudioTranscription.checked : true;
     const enableTextAI = toggleTextAI ? toggleTextAI.checked : true;
+    const enableInsertFirstName = toggleInsertFirstName ? toggleInsertFirstName.checked : true;
 
     chrome.storage.local.set({
         apiChoice: provider,
@@ -284,6 +301,8 @@ function saveOptions(e) {
         toneOfVoice: toneOfVoice || 'Usa mi propio estilo de escritura con naturalidad. Sé conciso.',
         enableAudioTranscription: enableAudioTranscription,
         enableTextAI: enableTextAI,
+        enableInsertFirstName: enableInsertFirstName,
+        insertFirstNameShortcut: currentFirstNameShortcut,
         onboardingCompleted: true
     }, () => {
         const toast = document.getElementById('save-toast');
@@ -306,6 +325,8 @@ function restoreOptions() {
         toneOfVoice: 'Usa mi propio estilo de escritura con naturalidad. Sé conciso.',
         enableAudioTranscription: true,
         enableTextAI: true,
+        enableInsertFirstName: true,
+        insertFirstNameShortcut: window.ShortcutPicker.DEFAULT_SHORTCUT,
         onboardingCompleted: false
     }, (items) => {
         const rawGem = items.geminiKey || (items.apiKey.startsWith('AIza') ? items.apiKey : '');
@@ -327,6 +348,29 @@ function restoreOptions() {
         }
         if (toggleTextAI) {
             toggleTextAI.checked = items.enableTextAI !== false;
+        }
+        if (toggleInsertFirstName) {
+            toggleInsertFirstName.checked = items.enableInsertFirstName !== false;
+        }
+        if (items.insertFirstNameShortcut && items.insertFirstNameShortcut.key) {
+            currentFirstNameShortcut = {
+                ...window.ShortcutPicker.DEFAULT_SHORTCUT,
+                ...items.insertFirstNameShortcut
+            };
+        }
+        if (!optionsShortcutController) {
+            optionsShortcutController = window.ShortcutPicker.initShortcutRecorder({
+                buttonEl: optionsShortcutBtn,
+                resetEl: optionsShortcutReset,
+                hintEl: optionsShortcutHint,
+                initialShortcut: currentFirstNameShortcut,
+                onChange: (nextShortcut) => {
+                    currentFirstNameShortcut = nextShortcut;
+                    chrome.storage.local.set({ insertFirstNameShortcut: nextShortcut });
+                }
+            });
+        } else {
+            optionsShortcutController.setShortcut(currentFirstNameShortcut);
         }
         syncFeatureTogglesUI(false);
 

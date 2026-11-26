@@ -91,6 +91,32 @@
                         <p class="mode-card-desc">Barra para redactar respuestas rápidas, cambiar el tono de tus mensajes y corregir ortografía.</p>
                     </div>
                 </div>
+
+                <div class="feature-toggle-list" style="margin-top: 14px;">
+                    <div class="feature-toggle-card feature-toggle-card-with-config">
+                        <label class="feature-toggle-row" for="welcome-toggle-first-name">
+                            <div class="feature-info">
+                                <span class="feature-title">Insertar primer nombre del contacto con atajo</span>
+                                <span class="feature-desc">Pulsa un atajo de teclado dentro de cualquier chat para escribir automáticamente el primer nombre del contacto.</span>
+                            </div>
+                            <span class="switch">
+                                <input type="checkbox" id="welcome-toggle-first-name" checked>
+                                <span class="slider"></span>
+                            </span>
+                        </label>
+                        <div class="shortcut-config-row" id="welcome-shortcut-row">
+                            <span class="shortcut-config-label">
+                                <svg class="ph-icon" width="15" height="15" aria-hidden="true"><use href="../icons/phosphor-sprite.svg#ph-keyboard"/></svg>
+                                <span>Atajo de teclado:</span>
+                            </span>
+                            <div class="shortcut-controls">
+                                <button type="button" id="welcome-shortcut-btn" class="shortcut-capture-btn" title="Haz clic y pulsa la nueva combinación">Alt + N</button>
+                                <button type="button" id="welcome-shortcut-reset" class="shortcut-reset-btn">Restablecer</button>
+                            </div>
+                            <div id="welcome-shortcut-hint" class="shortcut-hint"></div>
+                        </div>
+                    </div>
+                </div>
             </section>
 
             <div class="step-actions">
@@ -180,6 +206,7 @@
     </main>
 </div>
 
+<script src="shortcutPicker.js"></script>
 <script src="welcome.js"></script>
 </body>
 </html>

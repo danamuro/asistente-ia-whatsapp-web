@@ -66,6 +66,21 @@ const toggleKeyBtn = document.getElementById('welcome-toggle-key');
 const testBtn = document.getElementById('welcome-test-btn');
 const testStatus = document.getElementById('welcome-test-status');
 const finishBtn = document.getElementById('btn-finish-onboarding');
+const toggleFirstName = document.getElementById('welcome-toggle-first-name');
+const welcomeShortcutRow = document.getElementById('welcome-shortcut-row');
+const welcomeShortcutBtn = document.getElementById('welcome-shortcut-btn');
+const welcomeShortcutReset = document.getElementById('welcome-shortcut-reset');
+const welcomeShortcutHint = document.getElementById('welcome-shortcut-hint');
+
+let selectedFirstNameShortcut = { ...window.ShortcutPicker.DEFAULT_SHORTCUT };
+let welcomeShortcutController = null;
+
+function syncWelcomeFirstNameUI() {
+    const enabled = toggleFirstName ? toggleFirstName.checked : true;
+    if (welcomeShortcutRow) {
+        welcomeShortcutRow.classList.toggle('disabled', !enabled);
+    }
+}
 
 // 1. Control de Pasos (Wizard UX)
 function setStep(step) {
@@ -238,10 +253,13 @@ finishBtn.addEventListener('click', () => {
 
     const enableAudio = selectedMode === 'both' || selectedMode === 'audio-only';
     const enableText = selectedMode === 'both' || selectedMode === 'text-only';
+    const enableFirstName = toggleFirstName ? toggleFirstName.checked : true;
 
     const settingsToSave = {
         enableAudioTranscription: enableAudio,
         enableTextAI: enableText,
+        enableInsertFirstName: enableFirstName,
+        insertFirstNameShortcut: selectedFirstNameShortcut,
         apiChoice: selectedProvider,
         apiKey: rawKey,
         onboardingCompleted: true
@@ -272,4 +290,41 @@ finishBtn.addEventListener('click', () => {
 document.addEventListener('DOMContentLoaded', () => {
     updateProviderUI('groq');
     setStep(1);
+
+    welcomeShortcutController = window.ShortcutPicker.initShortcutRecorder({
+        buttonEl: welcomeShortcutBtn,
+        resetEl: welcomeShortcutReset,
+        hintEl: welcomeShortcutHint,
+        initialShortcut: selectedFirstNameShortcut,
+        onChange: (nextShortcut) => {
+            selectedFirstNameShortcut = nextShortcut;
+            chrome.storage.local.set({ insertFirstNameShortcut: nextShortcut });
+        }
+    });
+
+    if (toggleFirstName) {
+        toggleFirstName.addEventListener('change', () => {
+            syncWelcomeFirstNameUI();
+            chrome.storage.local.set({ enableInsertFirstName: toggleFirstName.checked });
+        });
+    }
+
+    chrome.storage.local.get({
+        enableInsertFirstName: true,
+        insertFirstNameShortcut: window.ShortcutPicker.DEFAULT_SHORTCUT
+    }, (items) => {
+        if (toggleFirstName) {
+            toggleFirstName.checked = items.enableInsertFirstName !== false;
+        }
+        if (items.insertFirstNameShortcut && items.insertFirstNameShortcut.key) {
+            selectedFirstNameShortcut = {
+                ...window.ShortcutPicker.DEFAULT_SHORTCUT,
+                ...items.insertFirstNameShortcut
+            };
+        }
+        if (welcomeShortcutController) {
+            welcomeShortcutController.setShortcut(selectedFirstNameShortcut);
+        }
+        syncWelcomeFirstNameUI();
+    });
 });

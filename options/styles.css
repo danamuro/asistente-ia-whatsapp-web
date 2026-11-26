@@ -1176,6 +1176,112 @@ textarea:focus {
     background-color: #f4fbf6;
 }
 
+.feature-toggle-card-with-config {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    cursor: default;
+}
+
+.feature-toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    cursor: pointer;
+}
+
+.shortcut-config-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed #cbd5e1;
+}
+
+.shortcut-config-row.disabled {
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+.shortcut-config-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #334155;
+}
+
+.shortcut-controls {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.shortcut-capture-btn {
+    min-width: 112px;
+    padding: 6px 12px;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #0f172a;
+    background: #ffffff;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: border-color 0.15s, background-color 0.15s, box-shadow 0.15s;
+}
+
+.shortcut-capture-btn:hover {
+    border-color: #00a884;
+    background: #f0fdf9;
+}
+
+.shortcut-capture-btn.recording {
+    border-color: #00a884;
+    background: #e6f7f2;
+    color: #007a5e;
+    box-shadow: 0 0 0 3px rgba(0, 168, 132, 0.16);
+}
+
+.shortcut-reset-btn {
+    padding: 6px 10px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    color: #475569;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: border-color 0.15s, color 0.15s, background-color 0.15s;
+}
+
+.shortcut-reset-btn:hover {
+    border-color: #94a3b8;
+    color: #0f172a;
+    background: #f1f5f9;
+}
+
+.shortcut-hint {
+    width: 100%;
+    font-size: 11.5px;
+    color: #64748b;
+    min-height: 0;
+}
+
+.shortcut-hint:empty {
+    display: none;
+}
+
+.shortcut-hint.error {
+    color: #dc2626;
+    font-weight: 600;
+}
+
 .feature-info {
     display: flex;
     flex-direction: column;
